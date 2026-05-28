@@ -1,0 +1,230 @@
+/* ============================================================
+   E-Reader (Minimal eink) — RemNote Theme
+   Parchment paper · serif type · navy heading ladder · amber
+   accent · ink-outlined, flat (e-ink) chrome.
+   Ported from Obsidian Minimal theme, scheme minimal-eink-light.
+   Uses ONLY documented stable rn-* classes and --rn-clr-* tokens
+   (https://plugins.remnote.com/custom-css). Light mode only.
+   ============================================================ */
+
+/* ---------- 1. PALETTE + FONTS (own variables) ---------- */
+:root {
+  --er-paper:        #faf6ef;
+  --er-paper-alt:    #f3ede1;
+  --er-paper-deep:   #ede5d3;
+  --er-paper-raised: #fffdf8;
+  --er-ink:          #1a1a1a;
+  --er-ink-muted:    #4a4a4a;
+  --er-ink-faint:    #6e6e6e;
+
+  --er-accent:       #c97b22;
+  --er-accent-text:  #b25e0a;
+  --er-accent-soft:  rgba(201, 123, 34, 0.28);
+
+  --er-h1: #0d2438;
+  --er-h2: #133757;
+  --er-h3: #1d4a76;
+  --er-h4: #2a5d8d;
+
+  --er-outline:        #c8b89a;
+  --er-outline-strong: #b8a886;
+  --er-rule:           #d8cba8;
+
+  --er-bold:    #0d3a72;
+  --er-italic:  #5a4a3a;
+  --er-mark-bg: #b8e3d8;
+  --er-mark-fg: #0d3d33;
+  --er-code-bg: #efe4cc;
+  --er-code-fg: #5a3a0a;
+
+  --er-serif: "Charter", "iA Writer Quattro V", "Iowan Old Style", "Georgia", serif;
+  --er-mono:  "JetBrains Mono", "SF Mono", "Menlo", monospace;
+}
+
+/* ---------- 2. DESIGN TOKEN OVERRIDES (light-guarded) ---------- */
+body:not(.dark) {
+  --rn-clr-background-primary:      var(--er-paper)        !important;
+  --rn-clr-background-secondary:    var(--er-paper-deep)   !important;
+  --rn-clr-background-tertiary:     var(--er-paper-alt)    !important;
+  --rn-clr-background-light-accent: var(--er-paper-alt)    !important;
+  --rn-clr-background-accent:       var(--er-accent)       !important;
+
+  --rn-clr-background-elevation-5:  var(--er-paper-raised) !important;
+  --rn-clr-background-elevation-10: var(--er-paper-raised) !important;
+  --rn-clr-background-elevation-15: var(--er-paper-raised) !important;
+  --rn-clr-background-elevation-20: var(--er-paper-raised) !important;
+  --rn-clr-background-elevation-30: var(--er-paper-raised) !important;
+
+  --rn-clr-content-primary:         var(--er-ink)          !important;
+  --rn-clr-content-secondary:       var(--er-ink-muted)    !important;
+  --rn-clr-content-tertiary:        var(--er-ink-faint)    !important;
+  --rn-clr-content-accent:          var(--er-accent-text)  !important;
+
+  --rn-clr-border-opaque:           var(--er-outline)      !important;
+  --rn-clr-border-light-accent:     var(--er-rule)         !important;
+  --rn-clr-border-accent:           var(--er-accent)       !important;
+  --rn-clr-border-selected:         var(--er-accent)       !important;
+
+  /* eink: flatten elevation shadows */
+  --rn-clr-shadow-default:          transparent            !important;
+  --rn-clr-shadow-card:             transparent            !important;
+  --rn-clr-shadow-menu:             transparent            !important;
+  --rn-clr-shadow-modal:            transparent            !important;
+}
+
+/* ---------- 3. TYPOGRAPHY (note surfaces) ---------- */
+.rn-editor,
+.rn-text,
+.rn-document,
+.rn-doc-title,
+.rn-question-rem {
+  font-family: var(--er-serif) !important;
+}
+.rn-editor {
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--er-ink);
+}
+
+/* ---------- 4. DOCUMENT TITLE (acts as H1) ---------- */
+.rn-doc-title {
+  color: var(--er-h1) !important;
+  font-weight: 700 !important;
+  border-bottom: 3px solid var(--er-accent);
+  padding-bottom: 0.2em;
+  line-height: 1.2;
+}
+
+/* ---------- 5. HEADING TEXT STYLES (navy ladder) ---------- */
+.rn-text-heading-large {
+  color: var(--er-h1) !important;
+  font-weight: 700 !important;
+  border-bottom: 1px solid var(--er-rule);
+  padding-bottom: 0.12em;
+}
+.rn-text-heading-medium { color: var(--er-h2) !important; font-weight: 700 !important; }
+.rn-text-heading-small {
+  color: var(--er-h3) !important;
+  font-weight: 700 !important;
+  text-decoration: underline;
+  text-decoration-color: #c97b2255;
+  text-underline-offset: 3px;
+}
+.rn-text-heading-xsmall { color: var(--er-h4) !important; font-weight: 700 !important; }
+
+/* ---------- 6. BOLD = Concept, ITALIC = Descriptor ---------- */
+.rn-editor b,
+.rn-editor strong { color: var(--er-bold) !important; font-weight: 700 !important; }
+.rn-editor i,
+.rn-editor em     { color: var(--er-italic) !important; font-style: italic !important; }
+
+/* ---------- 7. INLINE CODE (eink: bold mono) ---------- */
+.rn-code-node,
+.rn-editor code {
+  background: var(--er-code-bg) !important;
+  color: var(--er-code-fg) !important;
+  font-family: var(--er-mono) !important;
+  font-weight: 600 !important;
+  padding: 0 5px !important;
+  border-radius: 2px !important;
+  font-size: 0.9em;
+}
+
+/* ---------- 8. READER / PDF HIGHLIGHT -> mint ---------- */
+.rn-html-highlight {
+  background-color: var(--er-mark-bg) !important;
+  color: var(--er-mark-fg) !important;
+  border-radius: 3px !important;
+}
+
+/* ---------- 9. TABLES (ink-tan outlines) ---------- */
+.rn-table-header {
+  background: var(--er-paper-deep) !important;
+  color: var(--er-ink) !important;
+  font-weight: 700 !important;
+  border: 1px solid var(--er-outline-strong) !important;
+}
+.rn-table-row { border: 1px solid var(--er-outline) !important; vertical-align: top; }
+.rn-table-row:nth-child(even) { background: #f7f1e3 !important; }
+
+/* ---------- 10. BLOCKQUOTE / QUOTE ---------- */
+.rn-quote,
+.rn-quote-inner,
+.rn-quote-content {
+  background: var(--er-paper-alt) !important;
+  border-left: 3px solid var(--er-outline-strong) !important;
+  padding: 0.3em 0.8em !important;
+  font-style: italic !important;
+  color: var(--er-ink-muted) !important;
+}
+
+/* ---------- 11. LINKS (internal not underlined, external underlined) ---------- */
+.rn-rem-reference {
+  color: var(--er-accent-text) !important;
+  text-decoration: none !important;
+}
+.rn-rem-reference:hover { font-weight: 600 !important; }
+.rn-html-viewer a {
+  color: var(--er-accent-text) !important;
+  text-decoration: underline !important;
+  text-decoration-color: #c97b2266;
+  text-underline-offset: 2px;
+}
+
+/* ---------- 12. TAGS (eink: outlined, transparent) ---------- */
+.rn-tag,
+.rn-tag-container {
+  color: var(--er-ink-faint) !important;
+  background-color: transparent !important;
+  border: 1.25px solid var(--er-outline-strong) !important;
+  border-radius: 4px !important;
+}
+
+/* ---------- 13. BULLETS + LIST NUMBERS ---------- */
+.rn-rem-bullet,
+.rn-bullet-container { background-color: var(--er-h1) !important; box-shadow: none !important; }
+.rn-list-number { color: var(--er-accent-text) !important; }
+
+/* ---------- 14. CLOZE / FILL-IN-BLANK ---------- */
+.rn-cloze-button,
+.rn-fill-in-blank {
+  background-color: var(--er-code-bg) !important;
+  color: var(--er-code-fg) !important;
+  border-radius: 4px !important;
+  padding: 0 4px !important;
+}
+
+/* ---------- 15. DIVIDERS ---------- */
+.rn-divider,
+.rn-editor-divider {
+  border: none !important;
+  border-top: 1px dashed var(--er-outline-strong) !important;
+}
+
+/* ---------- 16. SELECTION (amber tint) ---------- */
+::selection { background-color: var(--er-accent-soft) !important; color: inherit !important; }
+
+/* ---------- 17. EINK CHROME: flat panels, ink outlines ---------- */
+.rn-menu,
+.rn-popup,
+.rn-dialog,
+.rn-doc-menu,
+.rn-omnibar,
+.rn-card,
+.rn-search {
+  background-color: var(--er-paper-raised) !important;
+  border: 1px solid var(--er-outline-strong) !important;
+  box-shadow: none !important;
+  border-radius: 4px !important;
+}
+.rn-checkbox { background-color: var(--er-paper) !important; box-shadow: 0 0 0 1px var(--er-ink) !important; }
+.rn-button,
+.rn-labeled-button,
+.rn-icon-button { box-shadow: none !important; }
+
+/* ---------- 18. QUEUE / FLASHCARD REVIEW ---------- */
+.rn-queue,
+.rn-queue-container { background-color: var(--er-paper) !important; box-shadow: none !important; }
+.rn-question-rem { color: var(--er-ink) !important; }
+.rn-flashcard-delimiter,
+.rn-card-delimiter { color: var(--er-accent-text) !important; }

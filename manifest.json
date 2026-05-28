@@ -1,0 +1,17 @@
+{
+  "manifestVersion": 1,
+  "id": "ereader_minimal_eink",
+  "name": "E-Reader (Minimal eink)",
+  "author": "Akshay",
+  "repoUrl": "https://github.com/akshaykumar/remnote-ereader-theme",
+  "enableOnMobile": true,
+  "version": {
+    "major": 0,
+    "minor": 0,
+    "patch": 1
+  },
+  "theme": ["light"],
+  "description": "Parchment e-reader theme: serif type, navy heading ladder, amber accent, ink-outlined flat chrome. Ported from the Obsidian Minimal eink-light scheme. Light mode only.",
+  "requestNative": false,
+  "requiredScopes": []
+}
